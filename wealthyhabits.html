@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wealthy Habits — Daily Wealth Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #c9a84c;
+    --gold-dim: #8a6820;
+    --gold-pale: #f0dfa0;
+    --bg: #080705;
+    --bg2: #0f0d09;
+    --bg3: #16130d;
+    --border: rgba(201,168,76,0.15);
+    --border-dim: rgba(255,255,255,0.06);
+    --text: #e8dfc8;
+    --text-dim: #9a8a6a;
+    --text-faint: #4a3e28;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    opacity: 1;
+  }
+
+  /* RADIAL GLOW */
+  body::after {
+    content: '';
+    position: fixed;
+    top: -20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px;
+    height: 600px;
+    background: radial-gradient(ellipse at center, rgba(201,168,76,0.04) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* NAV */
+  nav {
+    position: relative; z-index: 2;
+    padding: 28px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .nav-logo {
+    font-size: 15px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 300;
+  }
+
+  .nav-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+    border: 1px solid var(--border-dim);
+    padding: 5px 12px;
+    border-radius: 20px;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 80px 0 15px;
+    text-align: center;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.1s;
+  }
+
+  .hero-title {
+    font-size: clamp(52px, 10vw, 88px);
+    font-weight: 300;
+    line-height: 1.0;
+    letter-spacing: -1px;
+    color: #f5edd8;
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.25s;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-tagline {
+    font-size: 13px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.35s;
+  }
+
+  .hero-subtitle {
+    font-size: 20px;
+    font-weight: 300;
+    color: var(--text-dim);
+    line-height: 1.6;
+    max-width: 480px;
+    margin: 0 auto 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.4s;
+  }
+
+  /* SPOTS COUNTER */
+  .hero-founder {
+    font-size: 16px;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--text-dim);
+    line-height: 1.65;
+    max-width: 420px;
+    margin: 0 auto 36px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.52s;
+    border-left: 2px solid var(--gold-dim);
+    padding-left: 16px;
+    text-align: left;
+  }
+
+  .spots-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.55s;
+  }
+
+  .spots-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+  }
+
+  .spots-track {
+    width: 280px;
+    height: 2px;
+    background: var(--border-dim);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .spots-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-dim), var(--gold));
+    border-radius: 2px;
+    width: 18%;
+    transition: width 1s ease;
+  }
+
+  .spots-numbers {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+
+  .spots-numbers strong {
+    color: var(--gold);
+    font-weight: 400;
+  }
+
+  /* CTA BUTTON */
+  .cta-wrap {
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.7s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: var(--gold);
+    color: #080705;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 18px 52px;
+    border-radius: 2px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0);
+    transition: background 0.2s;
+  }
+
+  .cta-btn:hover { background: var(--gold-pale); transform: translateY(-1px); }
+  .cta-btn:active { transform: translateY(0); }
+
+  .cta-note {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-faint);
+    letter-spacing: 1px;
+  }
+
+  .cta-price {
+    font-size: 13px;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+  }
+
+  .cta-price strong {
+    color: var(--gold);
+    font-size: 17px;
+    font-weight: 400;
+  }
+
+  /* DIVIDER */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 72px 0 60px;
+  }
+
+  .divider-line { flex: 1; height: 1px; background: var(--border-dim); }
+  .divider-diamond {
+    width: 6px; height: 6px;
+    background: var(--gold-dim);
+    transform: rotate(45deg);
+  }
+
+  /* WHAT YOU GET */
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    text-align: center;
+  }
+
+  .features {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    margin-bottom: 60px;
+  }
+
+  .feature {
+    display: flex;
+    gap: 24px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border-dim);
+  }
+
+  .feature:first-child { border-top: 1px solid var(--border-dim); }
+
+  .feature-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-faint);
+    min-width: 24px;
+    padding-top: 4px;
+  }
+
+  .feature-body {}
+
+  .feature-title {
+    font-size: 19px;
+    font-weight: 400;
+    color: #f0e8d0;
+    margin-bottom: 6px;
+    letter-spacing: 0.3px;
+  }
+
+  .feature-desc {
+    font-size: 15px;
+    color: var(--text-dim);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* PHILOSOPHY QUOTE */
+  .quote-block {
+    border-left: 2px solid var(--gold-dim);
+    padding: 24px 32px;
+    margin: 60px 0;
+    background: var(--bg2);
+    border-radius: 0 4px 4px 0;
+  }
+
+  .quote-text {
+    font-size: 22px;
+    font-style: italic;
+    font-weight: 300;
+    color: #d8ccb0;
+    line-height: 1.55;
+    margin-bottom: 16px;
+  }
+
+  .quote-attr {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-faint);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* FOUNDING MEMBER BOX */
+  .founding-box {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 40px;
+    background: var(--bg2);
+    position: relative;
+    overflow: hidden;
+    margin: 60px 0;
+  }
+
+  .founding-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .founding-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .founding-title {
+    font-size: 30px;
+    font-weight: 300;
+    color: #f0e8d0;
+    margin-bottom: 10px;
+  }
+
+  .founding-subtitle {
+    font-size: 16px;
+    color: var(--text-dim);
+    font-weight: 300;
+    margin-bottom: 32px;
+    line-height: 1.6;
+  }
+
+  .perks {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+
+  .perk {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 15px;
+    color: var(--text-dim);
+    font-weight: 300;
+  }
+
+  .perk-dot {
+    width: 5px;
+    height: 5px;
+    background: var(--gold);
+    border-radius: 50%;
+    margin-top: 8px;
+    flex-shrink: 0;
+  }
+
+  .price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .price-main {
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--gold);
+    letter-spacing: -1px;
+  }
+
+  .price-was {
+    font-size: 16px;
+    color: var(--text-faint);
+    text-decoration: line-through;
+    font-style: italic;
+  }
+
+  .price-note {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-faint);
+    margin-bottom: 28px;
+    letter-spacing: 1px;
+  }
+
+  /* TESTIMONIALS placeholder */
+  .social-proof {
+    margin: 60px 0;
+    text-align: center;
+  }
+
+  .social-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 28px 0;
+    border: 1px solid var(--border-dim);
+    border-radius: 4px;
+  }
+
+  .social-num {
+    font-size: 40px;
+    font-weight: 300;
+    color: var(--gold);
+    letter-spacing: -1px;
+  }
+
+  .social-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  /* FAQ */
+  .faq { margin: 60px 0; }
+
+  .faq-item {
+    border-bottom: 1px solid var(--border-dim);
+    padding: 24px 0;
+  }
+
+  .faq-q {
+    font-size: 17px;
+    color: #d8ccb0;
+    margin-bottom: 10px;
+    font-weight: 400;
+  }
+
+  .faq-a {
+    font-size: 15px;
+    color: var(--text-dim);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border-dim);
+    padding: 32px 0 48px;
+    text-align: center;
+    margin-top: 80px;
+  }
+
+  .footer-logo {
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+  }
+
+  .footer-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-faint);
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--text-dim); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* MOBILE */
+  @media (max-width: 480px) {
+    .hero { padding: 48px 0 40px; }
+    .founding-box { padding: 28px 24px; }
+    .quote-block { padding: 20px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Wealthy Habits</div>
+  <div class="nav-badge">Pre-launch · 2026</div>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-eyebrow">Daily Wealth Practice · AI-Powered</div>
+    <h1 class="hero-title">Your daily<br><em>wealth mentor.</em></h1>
+    <p class="hero-tagline">Wealth is knowledge.</p>
+    <p class="hero-subtitle">Guided daily decisions, curated wealth books, and habit systems — powered by AI. Built for people serious about building lasting wealth.</p>
+    <p class="hero-founder">I am building this for myself. I want to invite others as well — let's build lasting wealth together.</p>
+
+    <div class="spots-bar">
+      <div class="spots-label">Founding Member Spots</div>
+      <div class="spots-track">
+        <div class="spots-fill" id="spotsFill"></div>
+      </div>
+      <div class="spots-numbers"><strong id="spotsLeft">123</strong> of 150 spots remaining</div>
+    </div>
+
+    <div class="cta-wrap">
+      <div class="cta-price">One-time payment · <strong>$49</strong> · Lifetime access</div>
+      <a href="https://buy.stripe.com/8x2aEQ9LxbVj03xe7QaIM00" class="cta-btn" id="ctaBtn">
+        Claim Founding Access
+      </a>
+      <div class="cta-note">App launches soon · Day-one access guaranteed</div>
+    </div>
+  </section>
+
+  <div class="divider fade-in">
+    <div class="divider-line"></div>
+    <div class="divider-diamond"></div>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- WHAT YOU GET -->
+  <div class="section-label fade-in">What you get</div>
+
+  <div class="features fade-in">
+    <div class="feature">
+      <div class="feature-num">01</div>
+      <div class="feature-body">
+        <div class="feature-title">Your AI Wealth Mentor</div>
+        <div class="feature-desc">Ask daily questions about money decisions, career moves, pricing your service, or whether to take an opportunity. Get sharp, no-fluff answers grounded in real wealth principles — not generic advice.</div>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="feature-num">02</div>
+      <div class="feature-body">
+        <div class="feature-title">Daily Habit System</div>
+        <div class="feature-desc">Six evidence-based wealth habits to track every day — from your morning clarity block to your evening audit. Streak tracking that keeps you accountable. The compound effect of small daily actions.</div>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="feature-num">03</div>
+      <div class="feature-body">
+        <div class="feature-title">Curated Reading List</div>
+        <div class="feature-desc">Eight books that actually move the needle on wealth — each with a precise explanation of why it matters and when to read it. No filler. No self-help noise. Only the ideas that compound.</div>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="feature-num">04</div>
+      <div class="feature-body">
+        <div class="feature-title">Weekly Wealth Audit</div>
+        <div class="feature-desc">Every week, your AI mentor reviews your habits and chat history to generate a personal wealth report — what's working, what's stalling, and one precise action to take next.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUOTE -->
+  <div class="quote-block fade-in">
+    <div class="quote-text">"Wealth is not a number. It is the sum of every decision you made wisely, every book that shifted your thinking, and every habit that compounded quietly over years. It is knowledge lived, not just learned."</div>
+    <div class="quote-attr">— The philosophy behind Wealthy Habits</div>
+  </div>
+
+  <!-- FOUNDING MEMBER BOX -->
+  <div class="founding-box fade-in" id="offer">
+    <div class="founding-tag">◆ Founding Member Offer</div>
+    <div class="founding-title">Pay once. Own it forever.</div>
+    <div class="founding-subtitle">The app isn't live yet — but founding members lock in lifetime Pro access before the price goes to $7/month. First 150 people only.</div>
+
+    <div class="perks">
+      <div class="perk"><div class="perk-dot"></div><span>Unlimited AI mentor conversations, forever</span></div>
+      <div class="perk"><div class="perk-dot"></div><span>Full habit tracker with streak history</span></div>
+      <div class="perk"><div class="perk-dot"></div><span>Weekly personalized wealth audit</span></div>
+      <div class="perk"><div class="perk-dot"></div><span>All future features included</span></div>
+      <div class="perk"><div class="perk-dot"></div><span>Direct line to the founder for feedback</span></div>
+    </div>
+
+    <div class="price-row">
+      <div class="price-main">$49</div>
+      <div class="price-was">$84/year</div>
+    </div>
+    <div class="price-note">one-time · no subscription ever · 150 spots total</div>
+
+    <a href="https://buy.stripe.com/8x2aEQ9LxbVj03xe7QaIM00" class="cta-btn">
+      Claim Your Spot Now
+    </a>
+  </div>
+
+  <!-- SOCIAL PROOF -->
+  <div class="social-proof fade-in">
+    <div class="section-label">By the numbers</div>
+    <div class="stats-row">
+      <div class="social-stat">
+        <div class="social-num">8</div>
+        <div class="social-label">Core books</div>
+      </div>
+      <div class="social-stat">
+        <div class="social-num">6</div>
+        <div class="social-label">Daily habits</div>
+      </div>
+      <div class="social-stat">
+        <div class="social-num">∞</div>
+        <div class="social-label">Mentor access</div>
+      </div>
+      <div class="social-stat">
+        <div class="social-num">150</div>
+        <div class="social-label">Founding spots</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="faq fade-in">
+    <div class="section-label">Questions</div>
+
+    <div class="faq-item">
+      <div class="faq-q">When does the app launch?</div>
+      <div class="faq-a">Within the next few weeks. Founding members get access on day one — you'll receive an email the moment it's live.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What exactly is "lifetime access"?</div>
+      <div class="faq-a">You pay $49 once. You never pay again. All Pro features — unlimited mentor conversations, habit tracking, weekly audits — are yours forever. When we add new features, you get those too.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What if I want a refund?</div>
+      <div class="faq-a">If you're not happy within 30 days of launch, email us for a full refund. No questions asked. We'd rather have customers who believe in this than take money from people who don't.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Is this just another productivity app?</div>
+      <div class="faq-a">No. Most productivity apps give you tools. This gives you judgment — an AI that reasons about your specific situation using proven wealth principles from Naval, Hormozi, Taleb, and others. The daily practice is the product.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Why pre-launch pricing?</div>
+      <div class="faq-a">We want 150 early believers who help shape the product. In exchange, they pay once and own it forever. After launch the pricing moves to $7/month. This deal disappears when the 150 spots are gone.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-logo">Wealthy Habits</div>
+    <div class="footer-links">
+      <a href="mailto:info@fitwarden.com">Contact</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Spots animation
+  const total = 150;
+  const sold = 27;
+  const left = total - sold;
+  document.getElementById('spotsLeft').textContent = left;
+  setTimeout(() => {
+    document.getElementById('spotsFill').style.width = ((sold / total) * 100) + '%';
+  }, 800);
+
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Urgency: randomly decrement spots every 30–90s (simulated)
+  function tickSpots() {
+    const el = document.getElementById('spotsLeft');
+    let n = parseInt(el.textContent);
+    if (n > 80) {
+      n -= 1;
+      el.textContent = n;
+      const fill = ((total - n) / total * 100);
+      document.getElementById('spotsFill').sty
